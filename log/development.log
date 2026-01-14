@@ -1,0 +1,43 @@
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-01-13 20:21:28.969825', '2026-01-13 20:21:28.969828') RETURNING "key" /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='OutreachGenerator'*/[0m
+Migrating to CreateUsers (20260113202109)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "email" varchar, "password_digest" varchar, "claude_api_key" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113202109') RETURNING "version" /*application='OutreachGenerator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='OutreachGenerator'*/[0m
+Migrating to CreateCampaigns (20260113202113)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "campaigns" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "value_prop" text, "service_description" text, "tone" varchar, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_9eb8249bf2"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_campaigns_on_user_id" ON "campaigns" ("user_id") /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113202113') RETURNING "version" /*application='OutreachGenerator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='OutreachGenerator'*/[0m
+Migrating to CreateProspects (20260113202117)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE TABLE "prospects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "company_name" varchar, "company_url" varchar, "scraped_data" json, "scrape_status" varchar, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_4208a7b971"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_prospects_on_user_id" ON "prospects" ("user_id") /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113202117') RETURNING "version" /*application='OutreachGenerator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='OutreachGenerator'*/[0m
+Migrating to CreateGeneratedEmails (20260113202122)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "generated_emails" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "subject" varchar, "body" text, "variation_number" integer, "status" varchar, "prospect_id" integer NOT NULL, "campaign_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_b3a08196c3"
+FOREIGN KEY ("prospect_id")
+  REFERENCES "prospects" ("id")
+, CONSTRAINT "fk_rails_9e8d2d4ee6"
+FOREIGN KEY ("campaign_id")
+  REFERENCES "campaigns" ("id")
+) /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_generated_emails_on_prospect_id" ON "generated_emails" ("prospect_id") /*application='OutreachGenerator'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_generated_emails_on_campaign_id" ON "generated_emails" ("campaign_id") /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113202122') RETURNING "version" /*application='OutreachGenerator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='OutreachGenerator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='OutreachGenerator'*/[0m
+  [1m[36mUser Count (0.9ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='OutreachGenerator'*/[0m

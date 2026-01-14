@@ -1,0 +1,23 @@
+# Render Blueprint for Outreach Generator Backend
+services:
+  - type: web
+    name: outreach-generator-api
+    env: ruby
+    buildCommand: bundle install && rails db:migrate
+    startCommand: bundle exec puma -C config/puma.rb
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: outreach-generator-db
+          property: connectionString
+
+databases:
+  - name: outreach-generator-db
+    databaseName: outreach_generator
+    plan: free
